@@ -228,6 +228,30 @@ export default defineType({
       },
     }),
     defineField({
+      name: "channel",
+      title: "Sold on",
+      type: "string",
+      description: "Set by the website: where the sale was made.",
+      readOnly: true,
+      options: {
+        list: [
+          { title: "Website", value: "web" },
+          { title: "POS (in person)", value: "pos" },
+        ],
+      },
+    }),
+    defineField({
+      name: "paymentMethod",
+      title: "POS payment method",
+      type: "string",
+      description: "Set by the website for POS sales.",
+      readOnly: true,
+      hidden: ({ document }) => !document?.paymentMethod,
+      options: {
+        list: [{ title: "Card (Stripe app)", value: "stripe_app" }],
+      },
+    }),
+    defineField({
       name: "pickupLocationId",
       title: "Pickup Location ID",
       type: "string",

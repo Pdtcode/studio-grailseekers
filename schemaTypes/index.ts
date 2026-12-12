@@ -14,6 +14,7 @@ import bundleDealType from "./bundleDealType";
 import syncStateType from "./syncStateType";
 import inventoryAdjustmentType from "./inventoryAdjustmentType";
 import siteProtectionType from "./siteProtectionType";
+import posSettingsType from "./posSettingsType";
 import spendCampaignType from "./spendCampaignType";
 import projectType from "./projectType";
 
@@ -40,5 +41,6 @@ export const schemaTypes = [
     dropSettingsType,
     syncStateType,
     siteProtectionType,
+    posSettingsType,
     spendCampaignType,
 ]

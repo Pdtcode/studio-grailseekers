@@ -7,12 +7,16 @@ import {bulkOrderActionsPlugin} from './plugins/bulk-actions'
 // of the public API — the dataset is public, and this holds the password.
 const SITE_PROTECTION_ID = 'settings.siteProtection'
 
+// The single POS settings document (on/off + staff PIN). Private for the same
+// reason as the site password.
+const POS_SETTINGS_ID = 'settings.pos'
+
 // The single Spend & Save campaign document. Not secret, so a plain id the
 // website can read from the public API.
 const SPEND_CAMPAIGN_ID = 'spendCampaign'
 
 // Singletons: one fixed document each, edited in place
-const SINGLETON_TYPES = ['siteProtection', 'spendCampaign']
+const SINGLETON_TYPES = ['siteProtection', 'spendCampaign', 'posSettings']
 
 // Types kept in the schema (their data and website code still work) but not
 // shown in the Studio because they're unused or internal. Add a type back to
@@ -204,6 +208,15 @@ export default defineConfig({
                           .title('Site Password')
                           .schemaType('siteProtection')
                           .documentId(SITE_PROTECTION_ID)
+                      ),
+                    S.listItem()
+                      .title('POS')
+                      .id('posSettings')
+                      .child(
+                        S.document()
+                          .title('POS')
+                          .schemaType('posSettings')
+                          .documentId(POS_SETTINGS_ID)
                       ),
                     // Every stock edit made from a product's inventory panel
                     S.listItem()
