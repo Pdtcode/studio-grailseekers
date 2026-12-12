@@ -176,8 +176,15 @@ export default defineConfig({
                   ])
               ),
             S.divider(),
-            // Entries in the Grails section of the homepage
-            S.documentTypeListItem('project').title('Grails'),
+            // The chapters of the Grails section on the homepage, in story order
+            S.listItem()
+              .title('Grails')
+              .schemaType('project')
+              .child(
+                S.documentTypeList('project')
+                  .title('Grails (story order)')
+                  .defaultOrdering([{field: 'order', direction: 'asc'}])
+              ),
 
             // Less frequently edited store configuration
             S.listItem()

@@ -1,7 +1,7 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
 
-// An entry in the Grails section of the homepage: a project, collab or
-// anything else worth showing off.
+// A chapter in the Grails section of the homepage: a drop, collab, event or
+// anything else worth showing off. Chapters run in story order ("order").
 export default defineType({
   name: "project",
   title: "Grail",
@@ -14,6 +14,27 @@ export default defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: "slug",
+      title: "Link name",
+      type: "slug",
+      description: "Used to link straight to this chapter, e.g. gsdesignresearch.com/#crewneck.",
+      options: { source: "title", maxLength: 40 },
+    }),
+    defineField({
+      name: "order",
+      title: "Position in the story",
+      type: "number",
+      description:
+        "Chapters run from the lowest number to the highest. Leave gaps (10, 20, 30…) so a new chapter can go in between.",
+      validation: (Rule) => Rule.required().integer().min(0),
+    }),
+    defineField({
+      name: "quote",
+      title: "Quote (optional)",
+      type: "string",
+      description: "A line from the post or a customer, word for word. Shown in quote marks.",
+    }),
+    defineField({
       name: "description",
       title: "Description",
       type: "text",
@@ -24,16 +45,16 @@ export default defineType({
     }),
     defineField({
       name: "date",
-      title: "Date",
+      title: "Date (optional)",
       type: "date",
-      description: "Newest entries show first.",
-      validation: (Rule) => Rule.required(),
+      description: "When it happened. Breaks ties when two chapters share a position.",
     }),
     defineField({
       name: "images",
       title: "Images",
       type: "array",
-      description: "The first image is shown largest.",
+      description:
+        "The first image is shown largest; more photos rotate in. With a video, the first image is its cover: use a still from the video, the same shape.",
       of: [
         defineArrayMember({
           type: "image",
@@ -59,15 +80,23 @@ export default defineType({
       options: { accept: "video/mp4,video/webm" },
     }),
     defineField({
+      name: "videoDescription",
+      title: "Video description",
+      type: "string",
+      description: "What happens in the video, for Google and screen readers. The title is used if empty.",
+      hidden: ({ parent }) => !parent?.video,
+    }),
+    defineField({
       name: "linkUrl",
-      title: "Other link (optional)",
+      title: "Link (optional)",
       type: "url",
-      description: "A product page, SoundCloud set, article and so on.",
-      validation: (Rule) => Rule.uri({ scheme: ["https"] }),
+      description:
+        "A page on this site, like /store/products/crewneck, or another site starting with https:// (SoundCloud, an article…).",
+      validation: (Rule) => Rule.uri({ scheme: ["https"], allowRelative: true }),
     }),
     defineField({
       name: "linkLabel",
-      title: "Other link text",
+      title: "Link text",
       type: "string",
       description: 'For example "Listen on SoundCloud".',
       hidden: ({ parent }) => !parent?.linkUrl,
@@ -81,12 +110,24 @@ export default defineType({
   ],
   orderings: [
     {
+      title: "Story order",
+      name: "storyOrder",
+      by: [{ field: "order", direction: "asc" }],
+    },
+    {
       title: "Newest first",
       name: "dateDesc",
       by: [{ field: "date", direction: "desc" }],
     },
   ],
   preview: {
-    select: { title: "title", subtitle: "date", media: "images.0" },
+    select: { title: "title", order: "order", active: "isActive", media: "images.0" },
+    prepare: ({ title, order, active, media }) => ({
+      title,
+      subtitle: [order != null ? `#${order}` : "No position", active === false ? "hidden" : null]
+        .filter(Boolean)
+        .join(" · "),
+      media,
+    }),
   },
 });
