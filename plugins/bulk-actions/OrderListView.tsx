@@ -62,6 +62,7 @@ interface Order {
   shippingCountry?: string;
   deliveryMethod?: 'shipping' | 'pickup' | 'inperson';
   pickupLocationName?: string;
+  posSoldBy?: string;
   shippingCarrier?: string;
   trackingNumber?: string;
   trackingUrl?: string;
@@ -114,7 +115,7 @@ const ORDER_FIELDS = `
   items[]{_key, name, sku, color, size, quantity, price},
   shippingFirstName, shippingLastName, shippingEmail, shippingPhone,
   shippingAddress, shippingApartment, shippingCity, shippingState, shippingZipCode, shippingCountry,
-  deliveryMethod, pickupLocationName, shippingCarrier, trackingNumber, trackingUrl, shippedAt,
+  deliveryMethod, pickupLocationName, posSoldBy, shippingCarrier, trackingNumber, trackingUrl, shippedAt,
   stripePaymentIntentId, notes
 `;
 
@@ -652,7 +653,9 @@ function OrderDetail({
             {order.deliveryMethod === 'pickup' ? (
               <Text size={1}>{order.pickupLocationName || 'Pickup location not recorded'}</Text>
             ) : order.deliveryMethod === 'inperson' ? (
-              <Text size={1}>Handed over in person</Text>
+              <Text size={1}>
+                Handed over in person{order.posSoldBy ? ` · sold by ${order.posSoldBy}` : ''}
+              </Text>
             ) : address.length ? (
               <Stack space={2}>
                 {address.map((line) => (

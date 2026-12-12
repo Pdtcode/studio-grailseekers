@@ -263,6 +263,14 @@ export default defineType({
       hidden: ({ document }) => !document?.refundedAt,
     }),
     defineField({
+      name: "posSoldBy",
+      title: "Sold by",
+      type: "string",
+      description: "Who was signed in to the POS when this sale was made.",
+      readOnly: true,
+      hidden: ({ document }) => !document?.posSoldBy,
+    }),
+    defineField({
       name: "pickupLocationId",
       title: "Pickup Location ID",
       type: "string",
