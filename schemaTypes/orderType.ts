@@ -248,8 +248,19 @@ export default defineType({
       readOnly: true,
       hidden: ({ document }) => !document?.paymentMethod,
       options: {
-        list: [{ title: "Card (Stripe app)", value: "stripe_app" }],
+        list: [
+          { title: "Card (Stripe app)", value: "stripe_app" },
+          { title: "QR code (Stripe Checkout)", value: "qr" },
+        ],
       },
+    }),
+    defineField({
+      name: "refundedAt",
+      title: "Refunded at",
+      type: "datetime",
+      description: "Set by the website when a POS sale is refunded (the status becomes Cancelled).",
+      readOnly: true,
+      hidden: ({ document }) => !document?.refundedAt,
     }),
     defineField({
       name: "pickupLocationId",
