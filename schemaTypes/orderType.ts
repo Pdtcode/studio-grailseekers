@@ -251,6 +251,7 @@ export default defineType({
         list: [
           { title: "Card (Stripe app)", value: "stripe_app" },
           { title: "QR code (Stripe Checkout)", value: "qr" },
+          { title: "Card reader (Stripe Terminal)", value: "reader" },
         ],
       },
     }),
