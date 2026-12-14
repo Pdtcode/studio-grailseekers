@@ -15,6 +15,7 @@ import syncStateType from "./syncStateType";
 import inventoryAdjustmentType from "./inventoryAdjustmentType";
 import siteProtectionType from "./siteProtectionType";
 import posSettingsType from "./posSettingsType";
+import posDiscountType from "./posDiscountType";
 import spendCampaignType from "./spendCampaignType";
 import projectType from "./projectType";
 
@@ -35,6 +36,7 @@ export const schemaTypes = [
     pickupLocationType,
     bundleDealType,
     inventoryAdjustmentType,
+    posDiscountType,
 
     // Utility types
     dropPasswordType,

@@ -225,6 +225,7 @@ export default defineConfig({
                           .schemaType('posSettings')
                           .documentId(POS_SETTINGS_ID)
                       ),
+                    S.documentTypeListItem('posDiscount').title('POS Discounts'),
                     // Every stock edit made from a product's inventory panel
                     S.listItem()
                       .title('Inventory Log')
