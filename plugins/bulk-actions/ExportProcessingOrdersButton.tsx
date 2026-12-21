@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Button, Spinner, useToast } from '@sanity/ui';
 import { DownloadIcon } from '@sanity/icons';
+import { useClient } from 'sanity';
 
 // Get API URL from environment variable, fallback to production
 const API_BASE_URL = import.meta.env.SANITY_STUDIO_API_URL || 'https://gsdesignresearch.com';
@@ -8,10 +9,16 @@ const API_BASE_URL = import.meta.env.SANITY_STUDIO_API_URL || 'https://gsdesignr
 /**
  * Downloads a CSV of all PROCESSING orders (customer names and shipping
  * addresses) for fulfilment. Moved here from the old Sync Orders tool.
+ *
+ * The site only sends the file to Studio users: we first create a one-time
+ * `exportRequest` document with the editor's own Sanity login, then post its
+ * id. gsweb checks it exists, is under 2 minutes old and unused, then deletes
+ * it (gsweb lib/studio-request.ts). The dot in the id keeps it private.
  */
 const ExportProcessingOrdersButton = () => {
   const [isExporting, setIsExporting] = useState(false);
   const toast = useToast();
+  const client = useClient({ apiVersion: '2023-05-03' });
 
   const exportProcessingOrders = async () => {
     if (isExporting) return;
@@ -19,9 +26,15 @@ const ExportProcessingOrdersButton = () => {
     try {
       setIsExporting(true);
 
+      const request = await client.create({
+        _id: `exportRequests.${crypto.randomUUID()}`,
+        _type: 'exportRequest',
+      });
+
       const response = await fetch(`${API_BASE_URL}/api/export-processing-orders`, {
-        method: 'GET',
-        headers: { Accept: 'text/csv' },
+        method: 'POST',
+        headers: { Accept: 'text/csv', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ requestId: request._id }),
       });
 
       if (!response.ok) {
