@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Badge, Box, Button, Card, Flex, Spinner, Stack, Text } from '@sanity/ui'
-import { useClient } from 'sanity'
+import { useClient, useFormValue } from 'sanity'
+
+import { pendingPeople, type FormStaffMember } from '../lib/posPending'
 
 const API_BASE_URL = import.meta.env.SANITY_STUDIO_API_URL || 'https://gsdesignresearch.com'
 
@@ -42,6 +44,9 @@ export function PosDevices() {
   const [confirming, setConfirming] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const ownerName = useFormValue(['ownerName']) as string | undefined
+  const staff = useFormValue(['staff']) as FormStaffMember[] | undefined
+  const pending = people ? pendingPeople(ownerName, staff, people) : []
 
   const call = useCallback(
     async (body: Record<string, string>) => {
@@ -88,6 +93,15 @@ export function PosDevices() {
       {error && (
         <Card padding={3} radius={2} tone="critical">
           <Text size={1}>{error}</Text>
+        </Card>
+      )}
+
+      {pending.length > 0 && (
+        <Card padding={3} radius={2} tone="caution" border>
+          <Text size={1}>
+            Not in the POS yet: {pending.join(', ')}. The POS uses only published changes, so click Publish first. Then
+            wait about 30 seconds and click Refresh. You can invite someone only once they're listed here.
+          </Text>
         </Card>
       )}
 
