@@ -12,7 +12,7 @@ interface Device {
 }
 
 interface DevicePerson {
-  person: { key: string; name: string; role: 'owner' | 'staff' }
+  person: { key: string; name: string; role: 'owner' | 'admin' | 'staff' }
   active: boolean
   devices: Device[]
 }
@@ -23,6 +23,8 @@ interface Invite {
   expiresAt: string
   person?: { name: string }
 }
+
+const ROLE_NAMES = { owner: 'Owner', admin: 'Admin', staff: 'Staff' } as const
 
 const when = (iso: string) => new Date(iso).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })
 
@@ -134,7 +136,7 @@ export function PosDevices() {
               <Flex align="center" justify="space-between" gap={2}>
                 <Flex align="center" gap={2}>
                   <Text weight="semibold">{person.name}</Text>
-                  <Badge tone={person.role === 'owner' ? 'primary' : 'default'}>{person.role === 'owner' ? 'Owner' : 'Staff'}</Badge>
+                  <Badge tone={person.role === 'staff' ? 'default' : 'primary'}>{ROLE_NAMES[person.role]}</Badge>
                   {!active && <Badge tone="caution">Switched off</Badge>}
                 </Flex>
                 {active && (

@@ -38,7 +38,7 @@ export default defineType({
       title: "Staff",
       type: "array",
       description:
-        "Everyone else who sells with the POS. Add them here, then invite their phone from the POS (Admin → Devices); they sign in with a passkey (Face ID or fingerprint). Their name is saved on each sale they make. Staff can sell but can't refund.",
+        "Everyone else who sells with the POS. Add them here, then invite their phone from the POS (Admin → Devices); they sign in with a passkey (Face ID or fingerprint). Their name is saved on each sale they make. Staff can sell; Admins can also refund and manage the POS.",
       of: [
         {
           type: "object",
@@ -52,6 +52,22 @@ export default defineType({
               validation: (Rule) => Rule.required(),
             }),
             defineField({
+              name: "role",
+              title: "Role",
+              type: "string",
+              description:
+                "Staff can sell. Admin can also refund, use the POS Admin screen and invite or remove phones, like the owner, with sales saved under their own name.",
+              options: {
+                list: [
+                  { title: "Staff", value: "staff" },
+                  { title: "Admin", value: "admin" },
+                ],
+                layout: "radio",
+                direction: "horizontal",
+              },
+              initialValue: "staff",
+            }),
+            defineField({
               name: "active",
               title: "Can sign in",
               type: "boolean",
@@ -60,10 +76,10 @@ export default defineType({
             }),
           ],
           preview: {
-            select: { name: "name", active: "active" },
-            prepare: ({ name, active }) => ({
+            select: { name: "name", active: "active", role: "role" },
+            prepare: ({ name, active, role }) => ({
               title: name || "Unnamed",
-              subtitle: active === false ? "⚪️ Can't sign in" : "🟢 Can sign in",
+              subtitle: `${role === "admin" ? "Admin" : "Staff"} · ${active === false ? "⚪️ Can't sign in" : "🟢 Can sign in"}`,
             }),
           },
         },
