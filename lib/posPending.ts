@@ -13,7 +13,7 @@ export interface FormStaffMember {
 }
 
 export interface ListedPerson {
-  person: { key: string; name: string; role: 'owner' | 'admin' | 'staff' }
+  person: { key: string; name: string; role: 'owner' | 'admin' | 'manager' | 'staff' }
   active: boolean
 }
 
@@ -29,7 +29,7 @@ export function pendingPeople(ownerName: string | undefined, staff: FormStaffMem
   for (const member of staff ?? []) {
     if (!member._key) continue
     const name = member.name?.trim() || 'Staff'
-    const role = member.role === 'admin' ? 'admin' : 'staff'
+    const role = member.role === 'admin' || member.role === 'manager' ? member.role : 'staff'
     const wantActive = member.active !== false
     const entry = byKey.get(`staff-${member._key}`)
     const listedActive = Boolean(entry?.active)

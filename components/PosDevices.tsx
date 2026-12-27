@@ -14,7 +14,7 @@ interface Device {
 }
 
 interface DevicePerson {
-  person: { key: string; name: string; role: 'owner' | 'admin' | 'staff' }
+  person: { key: string; name: string; role: 'owner' | 'admin' | 'manager' | 'staff' }
   active: boolean
   devices: Device[]
 }
@@ -26,7 +26,7 @@ interface Invite {
   person?: { name: string }
 }
 
-const ROLE_NAMES = { owner: 'Owner', admin: 'Admin', staff: 'Staff' } as const
+const ROLE_NAMES = { owner: 'Owner', admin: 'Admin', manager: 'Manager', staff: 'Staff' } as const
 
 const when = (iso: string) => new Date(iso).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })
 

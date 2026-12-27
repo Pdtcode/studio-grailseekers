@@ -56,10 +56,11 @@ export default defineType({
               title: "Role",
               type: "string",
               description:
-                "Staff can sell. Admin can also refund, use the POS Admin screen and invite or remove phones, like the owner, with sales saved under their own name.",
+                "Staff can sell. Manager can also refund, use the POS Admin screen and invite or remove phones for staff and themselves. Admin is the same as the owner under another title. Sales are always saved under the person's own name.",
               options: {
                 list: [
                   { title: "Staff", value: "staff" },
+                  { title: "Manager", value: "manager" },
                   { title: "Admin", value: "admin" },
                 ],
                 layout: "radio",
@@ -79,7 +80,7 @@ export default defineType({
             select: { name: "name", active: "active", role: "role" },
             prepare: ({ name, active, role }) => ({
               title: name || "Unnamed",
-              subtitle: `${role === "admin" ? "Admin" : "Staff"} · ${active === false ? "⚪️ Can't sign in" : "🟢 Can sign in"}`,
+              subtitle: `${role === "admin" ? "Admin" : role === "manager" ? "Manager" : "Staff"} · ${active === false ? "⚪️ Can't sign in" : "🟢 Can sign in"}`,
             }),
           },
         },
