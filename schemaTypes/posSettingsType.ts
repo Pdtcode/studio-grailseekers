@@ -1,6 +1,6 @@
 import { defineField, defineType } from "sanity";
 
-import { PosOwnerInvite } from "../components/PosOwnerInvite";
+import { PosDevices } from "../components/PosDevices";
 
 /**
  * Settings for the point of sale at gsdesignresearch.com/pos.
@@ -9,8 +9,8 @@ import { PosOwnerInvite } from "../components/PosOwnerInvite";
  * sanity.config.ts). The dot in the id keeps it out of the public API.
  *
  * Sign-in is by passkey only (no PINs): the owner invites each phone from the
- * POS (Admin → Devices). "Invite a new owner device" below is the owner's way
- * back in from the Studio after losing their phone.
+ * POS (Admin → Devices) or from the Devices section below, which is also the
+ * owner's way back in after losing their phone.
  */
 
 export default defineType({
@@ -32,14 +32,6 @@ export default defineType({
       type: "string",
       description: "Your name, shown on the POS and on the sales you make.",
       initialValue: "Owner",
-    }),
-    defineField({
-      name: "ownerDevice",
-      title: "Owner sign-in",
-      type: "string",
-      description:
-        "Lost your phone, or setting up the POS for the first time? Make a one-time link here and open it on your new phone to create your owner passkey. Remove the old phone in the POS under Admin → Devices.",
-      components: { input: PosOwnerInvite },
     }),
     defineField({
       name: "staff",
@@ -76,6 +68,14 @@ export default defineType({
           },
         },
       ],
+    }),
+    defineField({
+      name: "devices",
+      title: "Devices",
+      type: "string",
+      description:
+        "Phones that can sign in to the POS (each one a passkey: Face ID or fingerprint). Invite device makes a one-time link or QR for that person's phone, also for yourself if you lost yours. Remove signs that phone out at once. New staff appear here after you publish (allow 30 seconds).",
+      components: { input: PosDevices },
     }),
   ],
   preview: {
